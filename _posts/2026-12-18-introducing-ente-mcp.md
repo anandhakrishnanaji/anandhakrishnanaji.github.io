@@ -1,6 +1,6 @@
 ---
 title: "ente-mcp: Let Claude Search Your Ente Photos Without Breaking E2EE"
-date: 2026-12-17 12:00:00 +0530
+date: 2026-12-18 12:00:00 +0530
 categories: [Open Source]
 tags: [go, mcp, claude, ente, self-hosted, encryption]
 render_with_liquid: false
@@ -10,7 +10,7 @@ My new open-source project is [ente-mcp](https://github.com/anandhakrishnanaji/e
 
 It is unofficial. It is not from the Ente team and isn't endorsed by them.
 
-![ente-mcp demo](/assets/img/posts/2026-12-17-ente-mcp-demo.gif)
+![ente-mcp demo](/assets/img/posts/2026-12-18-ente-mcp-demo.gif)
 _Claude Code searching, viewing thumbnails and downloading a photo. The demo uses a made-up library on a fake local server, not real photos._
 
 ## Why I built it
