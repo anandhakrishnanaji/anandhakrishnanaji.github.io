@@ -2,3 +2,131 @@
 layout: home
 # Index page
 ---
+
+{% include lang.html %}
+
+<style>
+  /* The landing page uses the full width instead of the blog's side panel */
+  #panel-wrapper { display: none; }
+  main { width: 100% !important; }
+  #landing section { margin-top: 4rem; }
+  #landing .hero { margin-top: clamp(2rem, 9vh, 6rem); }
+  #landing h1 { font-size: min(3.6rem, 10.2cqi); font-weight: 700; line-height: 1.1; margin: 0 0 .75rem; }
+  #landing .lead { font-size: 1.2rem; line-height: 1.65; }
+  #landing .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+  #landing .actions a { padding: .55rem 1.1rem; border: 1px solid var(--btn-border-color); border-radius: .6rem; color: var(--heading-color); }
+  #landing .actions a:first-child { background: var(--link-color); border-color: var(--link-color); color: var(--main-bg); }
+  #landing .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.25rem; }
+  #landing h2 { font-size: 1.5rem; margin: 0; }
+  #landing .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+  #landing .project { display: flex; flex-direction: column; padding: 1.4rem; border: 1px solid var(--btn-border-color); border-radius: .75rem; background: var(--card-bg); color: var(--text-color); }
+  #landing .project h3 { font-size: 1.15rem; margin: 0 0 .6rem; }
+  #landing .project p { margin-bottom: 1.25rem; }
+  #landing .project small { margin-top: auto; }
+  #landing .posts { list-style: none; margin: 0; padding: 0; }
+  #landing .posts a { display: flex; justify-content: space-between; gap: 1.5rem; padding: .9rem 0; border-bottom: 1px solid var(--main-border-color); color: var(--heading-color); }
+  #landing .posts time { flex-shrink: 0; }
+  #landing small, #landing time { color: var(--text-muted-color); font-size: .875rem; }
+  #landing a:hover { text-decoration: none; border-color: var(--link-color); }
+  @media (max-width: 575px) {
+    #landing .posts a { flex-direction: column; gap: .25rem; }
+  }
+
+  /* Dot field: only beside the intro, hidden when there is no room for it */
+  #landing { container-type: inline-size; }
+  #landing .intro { max-width: 44rem; }
+  #landing canvas {
+    display: none; width: 100%; height: 21rem; pointer-events: none;
+    -webkit-mask-image: radial-gradient(closest-side, #000 80%, transparent);
+    mask-image: radial-gradient(closest-side, #000 80%, transparent);
+  }
+
+  /* Typing: every phrase is laid out in full and its letters switched on one by one, so nothing reflows. */
+  #landing .typed { display: grid; margin: 0 0 1.25rem; font-family: Lato, sans-serif; font-size: clamp(1.25rem, 3vw, 1.65rem); line-height: 1.4; color: var(--heading-color); }
+  #landing .typed > * { grid-area: 1 / 1; }
+  #landing .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #landing .layer { user-select: none; }
+  #landing .ch { position: relative; visibility: hidden; }
+  #landing .ch.on { visibility: visible; }
+  #landing .caret::after { content: ""; visibility: visible; position: absolute; left: calc(100% + .04em); top: 50%; height: 1em; border-left: max(2px, .055em) solid var(--link-color); border-radius: 1px; transform: translateY(-50%); animation: caret 1.1s .45s infinite; }
+  #landing .caret.start::after { left: 0; }
+  #landing.paused .caret::after { animation: none; }
+  /* Phones: always hold two lines, so a late web font cannot change the height. */
+  @media (max-width: 430px) { #landing .typed { min-height: 2.8em; margin-bottom: .5rem; } }
+  @keyframes caret { 0%, 45% { opacity: 1; } 55%, 90% { opacity: 0; } 100% { opacity: 1; } }
+  #landing .project, #landing .project h3 { transition: border-color .4s, color .4s; }
+  #landing .project.lit { border-color: var(--link-color); }
+  #landing .project.lit h3 { color: var(--link-color); }
+  #landing .pause { width: 2rem; padding: 0; border: 0; border-radius: .6rem; background: none; color: var(--text-muted-color); }
+  #landing .pause:hover { color: var(--heading-color); }
+  #landing .pause svg { display: block; margin: auto; fill: currentColor; }
+  #landing .pause .play, #landing.paused .pause .bars { display: none; }
+  #landing.paused .pause .play { display: inline; }
+  #landing :is(a, button):focus-visible { outline: 2px solid var(--link-color); outline-offset: 3px; }
+
+  @container (min-width: 620px) {
+    #landing .hero { display: grid; grid-template-columns: minmax(0, 34rem) minmax(13rem, 1fr); gap: 2rem; align-items: center; }
+    #landing h1 { font-size: min(3.6rem, 6.9cqi); }
+    #landing .typed { font-size: min(1.65rem, 3.3cqi); }
+    #landing canvas { display: block; }
+  }
+  @media (scripting: none) { #landing canvas { display: none; } }
+</style>
+
+<div id="landing" class="px-1">
+  <section class="hero">
+    <div class="intro">
+      <h1>Hi, I'm Anandha&nbsp;Krishnan.</h1>
+      <!-- Phrases that replace this line are in assets/js/landing.js -->
+      <p class="typed">I build web apps with Rails and React.</p>
+      <p class="lead">
+        I'm a software engineer at BigBinary, based in Kerala, India. I also make open-source tools
+        on the side.
+      </p>
+      <div class="actions">
+        <a href="{{ '/assets/resume.pdf' | relative_url }}">Resume</a>
+        <a href="https://github.com/{{ site.github.username }}">GitHub</a>
+        <a href="{{ site.social.links[0] }}">LinkedIn</a>
+        <button class="pause" type="button" aria-label="Pause typing animation" aria-pressed="false" hidden>
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path class="bars" d="M3 2h2.5v10H3zM8.5 2H11v10H8.5z"/><path class="play" d="M3.5 1.5l8 5.5-8 5.5z"/></svg>
+        </button>
+      </div>
+    </div>
+    <canvas aria-hidden="true"></canvas>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Projects</h2>
+      <a href="{{ '/projects/' | relative_url }}">All projects</a>
+    </div>
+    <div class="projects">
+      {% for project in site.data.projects limit: 3 %}
+        <a class="project" href="{{ '/projects/' | relative_url }}#{{ project.name | slugify }}">
+          <h3>{{ project.name }}</h3>
+          <p>{{ project.summary }}</p>
+          <small>{{ project.tech | join: ' · ' }}</small>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Latest writing</h2>
+      <a href="{{ '/writing/' | relative_url }}">All posts</a>
+    </div>
+    <ul class="posts">
+      {% for post in site.posts limit: 3 %}
+        <li>
+          <a href="{{ post.url | relative_url }}">
+            <span>{{ post.title }}</span>
+            {% include datetime.html date=post.date lang=lang %}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+
+<script src="{{ '/assets/js/landing.js' | relative_url }}"></script>
