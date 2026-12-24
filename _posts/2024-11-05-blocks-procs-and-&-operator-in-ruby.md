@@ -1,5 +1,6 @@
 ---
 title: "Blocks, Procs, and & operator in Ruby"
+description: "How blocks, procs and the & operator work in Ruby, and what happens behind calls like map(&:upcase)."
 date: 2024-11-05 23:10:00 +0530
 categories: [Ruby]
 tags: [ruby]

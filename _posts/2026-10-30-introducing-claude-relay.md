@@ -1,5 +1,6 @@
 ---
 title: "claude-relay: Claude Code Behind an OpenAI-Compatible API"
+description: "claude-relay is a self-hosted server that puts Claude Code behind OpenAI and Anthropic compatible APIs. How it works and how to run it."
 date: 2026-10-30 12:00:00 +0530
 categories: [Open Source]
 tags: [python, claude, llm, self-hosted]
