@@ -1,0 +1,27 @@
+# Shown on the Projects tab (description) and the home page (summary).
+- name: ente-mcp
+  summary: Lets Claude search your end-to-end encrypted Ente photos, read-only.
+  description: >-
+    An unofficial, read-only MCP server for Ente Photos. It lets Claude, or any MCP client,
+    browse albums, search, view thumbnails and download originals. Photos are decrypted on
+    your own machine, so Ente's server only ever holds encrypted data.
+  tech: [Go, MCP, End-to-end encryption]
+  repo: https://github.com/anandhakrishnanaji/ente-mcp
+  post: /posts/introducing-ente-mcp/
+- name: claude-relay
+  summary: Puts Claude Code behind OpenAI- and Anthropic-compatible APIs.
+  description: >-
+    A self-hosted server that puts Claude Code behind OpenAI- and Anthropic-compatible APIs.
+    Change the base URL in an existing SDK client and its requests run through Claude Code,
+    with streaming support.
+  tech: [Python, FastAPI, Claude Agent SDK]
+  repo: https://github.com/anandhakrishnanaji/claude-relay
+  post: /posts/introducing-claude-relay/
+- name: TuneSwitch
+  summary: Swaps Spotify music between users in real time, based on location.
+  description: >-
+    An Android app that swaps the music playing on Spotify between users in real time, based
+    on their location. Users can also create private channels to swap music with each other.
+  tech: [Flutter, Django Channels, WebSockets, Spotify SDK]
+  repo: https://github.com/anandhakrishnanaji/TuneSwitch
+  website: https://anandhakrishnanaji.github.io/TuneSwitch/
