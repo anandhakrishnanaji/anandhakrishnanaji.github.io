@@ -1,5 +1,6 @@
 ---
 title: "ente-mcp: Let Claude Search Your Ente Photos Without Breaking E2EE"
+description: "ente-mcp is a read-only MCP server that lets Claude search your Ente Photos. Photos are decrypted on your own machine."
 date: 2026-12-18 12:00:00 +0530
 categories: [Open Source]
 tags: [go, mcp, claude, ente, self-hosted, encryption]

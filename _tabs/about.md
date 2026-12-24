@@ -1,4 +1,5 @@
 ---
+description: Anandha Krishnan is a software engineer at BigBinary, living in Kerala, India. Read more and view the resume.
 # the default layout is 'page'
 icon: fas fa-info-circle
 order: 4

@@ -1,5 +1,6 @@
 ---
 title: "Why Does the Kernel Hate Long Shebangs?"
+description: "Linux reads only the first 256 bytes of a file to find its interpreter. Here is why a longer shebang fails with a bad interpreter error."
 date: 2024-11-29 18:03:00 +0530
 categories: [Operating System]
 tags: [computer-science, os]
