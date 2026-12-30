@@ -5,6 +5,9 @@ date: 2026-12-18 12:00:00 +0530
 categories: [Open Source]
 tags: [go, mcp, claude, ente, self-hosted, encryption]
 render_with_liquid: false
+image:
+  path: /assets/img/headers/2026-12-18-introducing-ente-mcp.jpg
+  alt: "ente-mcp: Let Claude Search Your Ente Photos Without Breaking E2EE"
 ---
 
 My new open-source project is [ente-mcp](https://github.com/anandhakrishnanaji/ente-mcp). It is a read-only [MCP](https://modelcontextprotocol.io) server for [Ente Photos](https://ente.com). It lets Claude, or any MCP client, browse your albums, search by text, date or location, look at thumbnails and download originals. It works with self-hosted Ente and, in theory, with hosted Ente too.

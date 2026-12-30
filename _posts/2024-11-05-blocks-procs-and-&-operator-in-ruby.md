@@ -5,6 +5,9 @@ date: 2024-11-05 23:10:00 +0530
 categories: [Ruby]
 tags: [ruby]
 render_with_liquid: false
+image:
+  path: /assets/img/headers/2024-11-05-blocks-procs-and-operator-in-ruby.jpg
+  alt: "Blocks, Procs, and & operator in Ruby"
 ---
 
 Blocks, procs, and **&** operator are something that's used by Ruby developers daily. While used along with enumerators, we see cool statements like `["ant", "bat"].map(&:upcase)`. Let's peek behind the abstractions and try to understand what happens behind.
