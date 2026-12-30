@@ -57,20 +57,38 @@ From [stop-slop](https://github.com/hardikpandya/stop-slop) and [Sentry's blog-w
 
 ## 4. Setup
 
-Follow "Writing a post" in `CLAUDE.md` for the front matter template, the social card (`tools/social-card.py`, with a `--code` of about 30 characters that sums up the post), body image names and captions, and the checks. Don't use AI-generated or stock images anywhere in the post.
-
-Chirpy extras the earlier posts use:
-- Note boxes: a `> Note: ...` blockquote followed by `{: .prompt-info }` on the next line.
-- `render_with_liquid: false` in front matter, so `{{ }}` in code samples survives.
+1. Create `_posts/YYYY-MM-DD-slug.md` with this front matter. Keep `description` to one or two plain sentences; it is the meta description and the text on link cards. `render_with_liquid: false` keeps `{{ }}` in code samples intact.
+   ```yaml
+   ---
+   title: "Post title"
+   description: "One or two sentences on what the post covers."
+   date: YYYY-MM-DD HH:MM:SS +0530
+   categories: [Category]
+   tags: [tag, tag]
+   render_with_liquid: false
+   image:
+     path: /assets/img/headers/YYYY-MM-DD-slug.jpg
+     alt: "Post title"
+   ---
+   ```
+2. Make its social card. Every post needs one, and they all come from this script so they look the same: dark card, category, title, one short code snippet or phrase, date. Don't use AI-generated or stock images for it, or anywhere else in the post.
+   ```bash
+   python3 -m pip install pillow   # once
+   python3 tools/social-card.py _posts/YYYY-MM-DD-slug.md --code "a short snippet from the post"
+   ```
+   It writes `assets/img/headers/<post file name>.jpg` (an `&` in the name is dropped), 1200x630. Pick a `--code` of about 30 characters at most that sums up the post, like `map(&:upcase)`. Chirpy also shows this image as the post's banner and as its thumbnail on the Writing page.
+3. Screenshots, GIFs and diagrams in the body go in `assets/img/posts/`, named `YYYY-MM-DD-slug-what.ext`, with a caption line under each (`_Caption_`).
+4. Note boxes, as the earlier posts use them: a `> Note: ...` blockquote with `{: .prompt-info }` on the next line.
 
 ## 5. Before handing it over
 
 1. Run every code sample and command in the post, or say which ones you couldn't run.
 2. Read the draft against sections 2 and 3: does it open with the example, does the "Let's see" voice carry through the middle, any em dashes or filler left?
-3. Make the card, open it and check the title wraps cleanly.
-4. `bash tools/test.sh`, look at it with `bash tools/run.sh`.
-5. Commit on a branch and open a PR into `main` (pushing to `main` deploys). Don't merge unless Anandha says to.
+3. Open the card and check the title wraps cleanly.
+4. Run `bash tools/test.sh` (production build and internal link check, the same as the deploy) and look at the post with `bash tools/run.sh`.
+5. Commit on a branch and open a PR into `main`. Pushing to `main` deploys the site, so don't push there directly, and don't merge unless Anandha says to.
 6. In the PR or reply, list anything you guessed or left as `TODO`.
+7. Once it's merged and deployed, check the card on X with a fresh URL (`https://www.anandhakris.com/posts/slug/?v=1`), since X caches cards for about a week.
 
 ## Credits
 
