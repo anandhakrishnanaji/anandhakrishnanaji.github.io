@@ -23,6 +23,8 @@ Restart the server after editing `_config.yml`.
 
 ## Writing a post
 
+This section is the setup. For the writing itself (Anandha's voice, what to cut) and the full workflow ending in a PR, follow `.claude/skills/writing-a-post/SKILL.md`.
+
 1. Create `_posts/YYYY-MM-DD-slug.md` with this front matter. Keep `description` to one or two plain sentences; it is the meta description and the text on link cards.
    ```yaml
    ---
